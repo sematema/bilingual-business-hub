@@ -12,8 +12,8 @@ export const Features = () => {
   const icons = [MessageSquare, Calendar, Phone, Mic, LayoutDashboard, Zap, MapPin, Plug];
 
   return (
-    <section id="features" className="py-8 md:py-12">
-      <div className="container mx-auto px-4 md:px-6">
+    <section id="features" className="py-8 md:py-12" ref={ref}>
+      <div className="container mx-auto px-4 md:px-6 scroll-reveal">
         <div className="max-w-6xl mx-auto space-y-12">
           <div className="text-center space-y-4">
             <h2 className="text-3xl md:text-5xl font-bold">{t.features.title}</h2>
