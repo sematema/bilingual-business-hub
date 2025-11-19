@@ -23,7 +23,7 @@ export const ProductTour = () => {
   const prev = () => setCurrent((p) => (p - 1 + mockScreenshots.length) % mockScreenshots.length);
 
   return (
-    <section className="section-padding bg-secondary/30" ref={ref}>
+    <section className="py-12 md:py-16 bg-secondary/30" ref={ref}>
       <div className="container mx-auto px-4 md:px-6 scroll-reveal">
         <div className="max-w-5xl mx-auto space-y-12">
           <div className="text-center space-y-4">
