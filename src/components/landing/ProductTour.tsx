@@ -3,7 +3,6 @@ import { ChevronLeft, ChevronRight, MessageSquare, Calendar, BarChart3, Phone, L
 import { Button } from "../ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { content } from "@/data/content";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const mockScreenshots = [
   { 
@@ -39,7 +38,6 @@ export const ProductTour = () => {
   const [current, setCurrent] = useState(0);
   const touchStartX = useRef(0);
   const touchEndX = useRef(0);
-  const sectionRef = useScrollReveal(0.1);
 
   const next = () => setCurrent((prev) => (prev + 1) % mockScreenshots.length);
   const prev = () => setCurrent((p) => (p - 1 + mockScreenshots.length) % mockScreenshots.length);
@@ -66,10 +64,13 @@ export const ProductTour = () => {
   };
 
   return (
-    <section ref={sectionRef} className="py-12 md:py-16 bg-secondary/30 opacity-0 transition-all duration-500 ease-out revealed:opacity-100 revealed:translate-y-0 translate-y-4">
-      <div className="container mx-auto px-4 md:px-6">
+    <section className="py-12 md:py-16 bg-secondary/30 relative overflow-hidden">
+      {/* Subtle gradient orb */}
+      <div className="absolute top-1/3 right-1/4 w-[600px] h-[600px] bg-white/[0.06] rounded-full blur-[100px] pointer-events-none" />
+      
+      <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="max-w-5xl mx-auto space-y-8 md:space-y-12">
-          <div className="text-center space-y-3 md:space-y-4 px-4 opacity-0 transition-all duration-500 ease-out delay-75 revealed:opacity-100 revealed:translate-y-0 translate-y-4">
+          <div className="text-center space-y-3 md:space-y-4 px-4">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold">
               {t.title}
             </h2>
@@ -78,7 +79,7 @@ export const ProductTour = () => {
             </p>
           </div>
 
-          <div className="relative px-4 md:px-0 opacity-0 transition-all duration-500 ease-out delay-150 revealed:opacity-100 revealed:translate-y-0 translate-y-4">
+          <div className="relative px-4 md:px-0">
             <div 
               className="aspect-video rounded-[14px] overflow-hidden border-[0.5px] border-white/[0.14] bg-card/50 backdrop-blur-sm shadow-[0_4px_16px_rgba(0,0,0,0.15)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.2)] transition-all duration-500 group touch-pan-y"
               onTouchStart={handleTouchStart}
