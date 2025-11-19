@@ -1,31 +1,38 @@
-import { LanguageProvider } from "@/contexts/LanguageContext";
 import { Header } from "@/components/landing/Header";
-import { Hero } from "@/components/landing/Hero";
+import { Hero3D } from "@/components/landing/Hero3D";
 import { ProblemSolution } from "@/components/landing/ProblemSolution";
 import { Features } from "@/components/landing/Features";
+import { UseCaseCarousel } from "@/components/landing/UseCaseCarousel";
+import { ProductTour } from "@/components/landing/ProductTour";
 import { Pricing } from "@/components/landing/Pricing";
 import { Comparison } from "@/components/landing/Comparison";
+import { TrustSecurity } from "@/components/landing/TrustSecurity";
+import { Roadmap } from "@/components/landing/Roadmap";
 import { HowItWorks } from "@/components/landing/HowItWorks";
 import { Contact } from "@/components/landing/Contact";
 import { Footer } from "@/components/landing/Footer";
+import { FloatingCTA } from "@/components/FloatingCTA";
 
 const Index = () => {
   return (
-    <LanguageProvider>
-      <div className="min-h-screen bg-background">
-        <Header />
-        <main>
-          <Hero />
-          <ProblemSolution />
-          <Features />
-          <Pricing />
-          <Comparison />
-          <HowItWorks />
-          <Contact />
-        </main>
-        <Footer />
-      </div>
-    </LanguageProvider>
+    <div className="min-h-screen bg-background">
+      <Header />
+      <main>
+        <Hero3D />
+        <ProblemSolution />
+        <Features />
+        <UseCaseCarousel />
+        <ProductTour />
+        <Pricing />
+        <Comparison />
+        <TrustSecurity />
+        <Roadmap />
+        <HowItWorks />
+        <Contact />
+      </main>
+      <Footer />
+      <FloatingCTA />
+    </div>
   );
 };
 

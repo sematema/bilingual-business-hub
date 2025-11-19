@@ -3,7 +3,13 @@ export const content = {
     nav: {
       features: "Features",
       pricing: "Pricing",
-      contact: "Contact"
+      contact: "Contact",
+      industries: "Industries",
+      security: "Security",
+      integrations: "Integrations",
+    },
+    breadcrumbs: {
+      home: "Home",
     },
     hero: {
       headline: "Your All-in-One Business Assistant",
@@ -167,6 +173,45 @@ export const content = {
         submit: "Send message"
       }
     },
+    trust: {
+      title: "Security & Trust",
+      subtitle: "Your data is safe with us",
+      items: [
+        { title: "Secure cloud hosting", description: "Enterprise-grade infrastructure" },
+        { title: "GDPR-conscious design", description: "Built with privacy in mind" },
+        { title: "Encrypted data in transit", description: "End-to-end encryption" },
+        { title: "European data handling", description: "Data stored in EU" },
+        { title: "No AI training on your data", description: "Your messages stay private" },
+      ],
+    },
+    roadmap: {
+      title: "What's next",
+      subtitle: "Our product roadmap",
+      items: [
+        { title: "Integrations", status: "Coming soon", description: "Google Calendar, Outlook, Stripe, Zapier" },
+        { title: "Mobile dashboard app", status: "Exploring", description: "Native iOS & Android apps" },
+        { title: "Additional languages", status: "Planned", description: "French, German, Spanish support" },
+        { title: "Telephony improvements", status: "Planned", description: "Enhanced call quality & features" },
+      ],
+    },
+    productTour: {
+      title: "See it in action",
+      subtitle: "A glimpse of the platform",
+    },
+    useCases: {
+      title: "Built for every industry",
+      items: [
+        { title: "Salons & Beauty", description: "Booking, reminders, customer management" },
+        { title: "Car Detailers", description: "Scheduling, quotes, follow-ups" },
+        { title: "Garages & Auto", description: "Service booking, diagnostics tracking" },
+        { title: "Coaches & Consultants", description: "Session booking, client communication" },
+        { title: "Restaurants", description: "Reservations, orders, customer service" },
+        { title: "Webshops", description: "Order tracking, support, returns" },
+        { title: "Local Services", description: "Appointments, quotes, scheduling" },
+        { title: "Multi-location", description: "Manage multiple branches seamlessly" },
+      ],
+    },
+    floatingCta: "Book demo",
     footer: {
       product: "Product",
       company: "Company",
@@ -177,9 +222,15 @@ export const content = {
   },
   nl: {
     nav: {
-      features: "Functionaliteiten",
+      features: "Features",
       pricing: "Prijzen",
-      contact: "Contact"
+      contact: "Contact",
+      industries: "Branches",
+      security: "Beveiliging",
+      integrations: "Integraties",
+    },
+    breadcrumbs: {
+      home: "Home",
     },
     hero: {
       headline: "Jouw All-in-One Business Assistent.",
@@ -343,6 +394,45 @@ export const content = {
         submit: "Verstuur bericht"
       }
     },
+    trust: {
+      title: "Veiligheid & Vertrouwen",
+      subtitle: "Jouw data is veilig bij ons",
+      items: [
+        { title: "Veilige cloud hosting", description: "Enterprise-grade infrastructuur" },
+        { title: "GDPR-bewuste opzet", description: "Privacy by design" },
+        { title: "Encryptie tijdens transport", description: "End-to-end versleuteling" },
+        { title: "Europese data-afhandeling", description: "Data opgeslagen in EU" },
+        { title: "Geen AI-training op jouw data", description: "Berichten blijven privé" },
+      ],
+    },
+    roadmap: {
+      title: "Wat volgt",
+      subtitle: "Onze product roadmap",
+      items: [
+        { title: "Integraties", status: "Binnenkort", description: "Google Calendar, Outlook, Stripe, Zapier" },
+        { title: "Mobiele dashboard-app", status: "Verkennen", description: "Native iOS & Android apps" },
+        { title: "Extra talen", status: "Gepland", description: "Frans, Duits, Spaans ondersteuning" },
+        { title: "Verbeteringen telefonie", status: "Gepland", description: "Verbeterde kwaliteit & functies" },
+      ],
+    },
+    productTour: {
+      title: "Zie het in actie",
+      subtitle: "Een blik op het platform",
+    },
+    useCases: {
+      title: "Gebouwd voor elke branche",
+      items: [
+        { title: "Salons & Beauty", description: "Boeken, herinneringen, klantbeheer" },
+        { title: "Detailers", description: "Planning, offertes, follow-ups" },
+        { title: "Garages & Auto", description: "Service boeken, tracking" },
+        { title: "Coaches & Consultants", description: "Sessie boeken, klantcommunicatie" },
+        { title: "Restaurants", description: "Reserveringen, bestellingen, support" },
+        { title: "Webshops", description: "Order tracking, support, retours" },
+        { title: "Lokale Services", description: "Afspraken, offertes, planning" },
+        { title: "Multi-location", description: "Meerdere vestigingen naadloos beheren" },
+      ],
+    },
+    floatingCta: "Plan demo",
     footer: {
       product: "Product",
       company: "Bedrijf",
