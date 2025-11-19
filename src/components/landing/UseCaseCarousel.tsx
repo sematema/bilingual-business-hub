@@ -1,7 +1,6 @@
-import { useRef, useState, useEffect } from "react";
+import { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "../ui/button";
-import { Skeleton } from "../ui/skeleton";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { content } from "@/data/content";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -11,12 +10,6 @@ export const UseCaseCarousel = () => {
   const t = content[language].useCases;
   const scrollRef = useRef<HTMLDivElement>(null);
   const ref = useScrollReveal();
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1000);
-    return () => clearTimeout(timer);
-  }, []);
 
   const scroll = (direction: "left" | "right") => {
     if (scrollRef.current) {
@@ -25,26 +18,9 @@ export const UseCaseCarousel = () => {
     }
   };
 
-  if (loading) {
-    return (
-      <section className="py-8 md:py-12" ref={ref}>
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="space-y-8">
-            <Skeleton className="h-12 w-64 mx-auto" />
-            <div className="flex gap-6 overflow-hidden">
-              {[1, 2, 3, 4].map((i) => (
-                <Skeleton key={i} className="min-w-[280px] h-40 rounded-lg" />
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
   return (
-    <section className="py-8 md:py-12" ref={ref}>
-      <div className="container mx-auto px-4 md:px-6 scroll-reveal">
+    <section className="py-8 md:py-12">
+      <div className="container mx-auto px-4 md:px-6">
         <div className="space-y-8">
           <div className="flex items-center justify-between">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold">

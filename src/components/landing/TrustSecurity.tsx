@@ -11,8 +11,8 @@ export const TrustSecurity = () => {
   const ref = useScrollReveal();
 
   return (
-    <section className="py-8 md:py-12" ref={ref}>
-      <div className="container mx-auto px-4 md:px-6 scroll-reveal">
+    <section className="py-8 md:py-12">
+      <div className="container mx-auto px-4 md:px-6">
         <div className="max-w-6xl mx-auto text-center space-y-12">
           <div className="space-y-4">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold">
