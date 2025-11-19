@@ -25,9 +25,9 @@ export const Header = () => {
               <Link to="/pricing" className="text-sm text-muted-foreground hover:text-foreground transition-colors hover:scale-105 transform">
                 {t.nav.pricing}
               </Link>
-              <a href="#contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors hover:scale-105 transform">
+              <Link to="/contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors hover:scale-105 transform">
                 {t.nav.contact}
-              </a>
+              </Link>
             </nav>
           </div>
           
