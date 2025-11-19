@@ -1,0 +1,45 @@
+import { useLanguage } from "@/contexts/LanguageContext";
+import { content } from "@/data/content";
+import { MessageSquare, Calendar, Phone, Mic, LayoutDashboard, Zap, MapPin, Plug } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+
+export const Features = () => {
+  const { language } = useLanguage();
+  const t = content[language];
+
+  const icons = [MessageSquare, Calendar, Phone, Mic, LayoutDashboard, Zap, MapPin, Plug];
+
+  return (
+    <section id="features" className="section-padding">
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="max-w-6xl mx-auto space-y-12">
+          <div className="text-center space-y-4">
+            <h2 className="text-3xl md:text-5xl font-bold">{t.features.title}</h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {t.features.items.map((feature, index) => {
+              const Icon = icons[index];
+              const isComingSoon = feature.title.includes("Coming soon") || feature.title.includes("Binnenkort");
+              
+              return (
+                <div key={index} className="p-6 rounded-xl bg-card border border-border card-hover relative overflow-hidden group">
+                  {isComingSoon && (
+                    <Badge className="absolute top-4 right-4 bg-accent text-accent-foreground border-0">
+                      {language === 'en' ? 'Coming soon' : 'Binnenkort'}
+                    </Badge>
+                  )}
+                  <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                    <Icon className="w-6 h-6 text-primary" />
+                  </div>
+                  <h3 className="text-lg font-semibold mb-2">{feature.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{feature.description}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
