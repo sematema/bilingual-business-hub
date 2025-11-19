@@ -3,13 +3,11 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "../ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { content } from "@/data/content";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 export const UseCaseCarousel = () => {
   const { language } = useLanguage();
   const t = content[language].useCases;
   const scrollRef = useRef<HTMLDivElement>(null);
-  const ref = useScrollReveal();
 
   const scroll = (direction: "left" | "right") => {
     if (scrollRef.current) {
@@ -19,8 +17,8 @@ export const UseCaseCarousel = () => {
   };
 
   return (
-    <section className="py-8 md:py-12" ref={ref}>
-      <div className="container mx-auto px-4 md:px-6 scroll-reveal">
+    <section className="py-8 md:py-12">
+      <div className="container mx-auto px-4 md:px-6">
         <div className="space-y-8">
           <div className="flex items-center justify-between">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold">
