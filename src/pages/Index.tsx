@@ -11,7 +11,6 @@ import { Roadmap } from "@/components/landing/Roadmap";
 import { HowItWorks } from "@/components/landing/HowItWorks";
 import { Contact } from "@/components/landing/Contact";
 import { Footer } from "@/components/landing/Footer";
-import { FloatingCTA } from "@/components/FloatingCTA";
 
 const Index = () => {
   return (
@@ -31,7 +30,6 @@ const Index = () => {
         <Contact />
       </main>
       <Footer />
-      <FloatingCTA />
     </div>
   );
 };

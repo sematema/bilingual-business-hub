@@ -4,7 +4,6 @@ import { Contact } from "@/components/landing/Contact";
 import { BreadcrumbNav } from "@/components/ui/breadcrumb-nav";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { content } from "@/data/content";
-import { FloatingCTA } from "@/components/FloatingCTA";
 
 const ContactPage = () => {
   const { language } = useLanguage();
@@ -23,7 +22,6 @@ const ContactPage = () => {
         <Contact />
       </main>
       <Footer />
-      <FloatingCTA />
     </div>
   );
 };
