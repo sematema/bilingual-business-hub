@@ -66,7 +66,7 @@ export const InteractivePricing = () => {
   const plans = ["starter", "growth", "premium"];
 
   return (
-    <section className="section-padding bg-secondary/30" ref={ref}>
+    <section className="py-8 md:py-12 bg-secondary/30" ref={ref}>
       <div className="container mx-auto px-4 md:px-6 scroll-reveal">
         <div className="max-w-6xl mx-auto space-y-12">
           <div className="text-center space-y-4">
