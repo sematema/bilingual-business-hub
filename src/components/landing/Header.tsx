@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Moon, Sun } from "lucide-react";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Moon, Sun, Menu, X } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { content } from "@/data/content";
@@ -10,6 +12,7 @@ export const Header = () => {
   const { theme, toggleTheme } = useTheme();
   const t = content[language];
   const location = useLocation();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const isActive = (path: string) => location.pathname === path;
 
@@ -49,17 +52,17 @@ export const Header = () => {
             </nav>
           </div>
           
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 md:gap-3">
             <Button
               variant="ghost"
               size="icon"
               onClick={toggleTheme}
               className="rounded-full hover:scale-110 transition-transform"
             >
-              {theme === "light" ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+              {theme === "light" ? <Moon className="w-4 h-4 md:w-5 md:h-5" /> : <Sun className="w-4 h-4 md:w-5 md:h-5" />}
             </Button>
 
-            <div className="flex items-center gap-2 bg-secondary/50 rounded-lg p-1">
+            <div className="hidden sm:flex items-center gap-2 bg-secondary/50 rounded-lg p-1">
               <button
                 onClick={() => setLanguage('en')}
                 className={`px-3 py-1 text-sm rounded transition-all hover:scale-105 ${
@@ -77,9 +80,81 @@ export const Header = () => {
                 NL
               </button>
             </div>
+            
             <Button variant="default" size="sm" className="hidden md:inline-flex hover:scale-105 transition-transform shadow-lg">
               {t.hero.primaryBtn}
             </Button>
+
+            {/* Mobile Menu */}
+            <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="md:hidden">
+                  <Menu className="w-5 h-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[280px] sm:w-[320px]">
+                <div className="flex flex-col gap-6 mt-8">
+                  <nav className="flex flex-col gap-4">
+                    <Link 
+                      to="/features" 
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`text-lg py-2 px-4 rounded-lg transition-colors ${
+                        isActive('/features') ? 'bg-primary/10 text-primary font-bold' : 'text-foreground hover:bg-secondary'
+                      }`}
+                    >
+                      {t.nav.features}
+                    </Link>
+                    <Link 
+                      to="/pricing" 
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`text-lg py-2 px-4 rounded-lg transition-colors ${
+                        isActive('/pricing') ? 'bg-primary/10 text-primary font-bold' : 'text-foreground hover:bg-secondary'
+                      }`}
+                    >
+                      {t.nav.pricing}
+                    </Link>
+                    <Link 
+                      to="/contact" 
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`text-lg py-2 px-4 rounded-lg transition-colors ${
+                        isActive('/contact') ? 'bg-primary/10 text-primary font-bold' : 'text-foreground hover:bg-secondary'
+                      }`}
+                    >
+                      {t.nav.contact}
+                    </Link>
+                  </nav>
+
+                  <div className="pt-4 border-t border-border space-y-4">
+                    <div className="flex items-center gap-2 bg-secondary/50 rounded-lg p-1">
+                      <button
+                        onClick={() => setLanguage('en')}
+                        className={`flex-1 px-3 py-2 text-sm rounded transition-all ${
+                          language === 'en' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground'
+                        }`}
+                      >
+                        EN
+                      </button>
+                      <button
+                        onClick={() => setLanguage('nl')}
+                        className={`flex-1 px-3 py-2 text-sm rounded transition-all ${
+                          language === 'nl' ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground'
+                        }`}
+                      >
+                        NL
+                      </button>
+                    </div>
+
+                    <Button 
+                      variant="default" 
+                      className="w-full" 
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      {t.hero.primaryBtn}
+                    </Button>
+                  </div>
+                </div>
+              </SheetContent>
+            </Sheet>
           </div>
         </div>
       </div>
