@@ -5,7 +5,7 @@ import { Features } from "@/components/landing/Features";
 import { UseCaseCarousel } from "@/components/landing/UseCaseCarousel";
 import { ProductTour } from "@/components/landing/ProductTour";
 import { Pricing } from "@/components/landing/Pricing";
-import { Comparison } from "@/components/landing/Comparison";
+import { InteractivePricing } from "@/components/landing/InteractivePricing";
 import { TrustSecurity } from "@/components/landing/TrustSecurity";
 import { Roadmap } from "@/components/landing/Roadmap";
 import { HowItWorks } from "@/components/landing/HowItWorks";
@@ -24,7 +24,7 @@ const Index = () => {
         <UseCaseCarousel />
         <ProductTour />
         <Pricing />
-        <Comparison />
+        <InteractivePricing />
         <TrustSecurity />
         <Roadmap />
         <HowItWorks />
