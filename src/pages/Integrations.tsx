@@ -4,7 +4,6 @@ import { Badge } from "@/components/ui/badge";
 import { BreadcrumbNav } from "@/components/ui/breadcrumb-nav";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { content } from "@/data/content";
-import { FloatingCTA } from "@/components/FloatingCTA";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const integrations = [
@@ -61,7 +60,6 @@ const Integrations = () => {
         </section>
       </main>
       <Footer />
-      <FloatingCTA />
     </div>
   );
 };

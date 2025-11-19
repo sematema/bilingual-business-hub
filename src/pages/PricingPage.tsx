@@ -4,7 +4,6 @@ import { Pricing } from "@/components/landing/Pricing";
 import { BreadcrumbNav } from "@/components/ui/breadcrumb-nav";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { content } from "@/data/content";
-import { FloatingCTA } from "@/components/FloatingCTA";
 
 const PricingPage = () => {
   const { language } = useLanguage();
@@ -23,7 +22,6 @@ const PricingPage = () => {
         <Pricing />
       </main>
       <Footer />
-      <FloatingCTA />
     </div>
   );
 };

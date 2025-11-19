@@ -3,7 +3,6 @@ import { Footer } from "@/components/landing/Footer";
 import { BreadcrumbNav } from "@/components/ui/breadcrumb-nav";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { content } from "@/data/content";
-import { FloatingCTA } from "@/components/FloatingCTA";
 
 const Terms = () => {
   const { language } = useLanguage();
@@ -55,7 +54,6 @@ const Terms = () => {
         </div>
       </main>
       <Footer />
-      <FloatingCTA />
     </div>
   );
 };

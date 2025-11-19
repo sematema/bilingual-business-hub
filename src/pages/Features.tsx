@@ -4,7 +4,6 @@ import { Features as FeaturesSection } from "@/components/landing/Features";
 import { BreadcrumbNav } from "@/components/ui/breadcrumb-nav";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { content } from "@/data/content";
-import { FloatingCTA } from "@/components/FloatingCTA";
 
 const Features = () => {
   const { language } = useLanguage();
@@ -23,7 +22,6 @@ const Features = () => {
         <FeaturesSection />
       </main>
       <Footer />
-      <FloatingCTA />
     </div>
   );
 };
