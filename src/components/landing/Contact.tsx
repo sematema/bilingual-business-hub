@@ -5,11 +5,13 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { useState } from "react";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 export const Contact = () => {
   const { language } = useLanguage();
   const t = content[language];
   const [selectedInterests, setSelectedInterests] = useState<string[]>([]);
+  const sectionRef = useScrollReveal(0.1);
 
   const interests = [
     "Chatbot", "Booking", "WhatsApp", "Telephony", "Voice AI", "Multi-location"
@@ -24,10 +26,10 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-8 md:py-12">
+    <section ref={sectionRef} id="contact" className="py-8 md:py-12 opacity-0 transition-all duration-500 ease-out revealed:opacity-100 revealed:translate-y-0 translate-y-4">
       <div className="container mx-auto px-4 md:px-6">
         <div className="max-w-3xl mx-auto space-y-8">
-          <div className="text-center space-y-4">
+          <div className="text-center space-y-4 opacity-0 transition-all duration-500 ease-out delay-75 revealed:opacity-100 revealed:translate-y-0 translate-y-4">
             <h2 className="text-3xl md:text-5xl font-bold">{t.contact.title}</h2>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button size="lg">{t.contact.primaryBtn}</Button>
@@ -35,7 +37,7 @@ export const Contact = () => {
             </div>
           </div>
 
-          <div className="p-8 rounded-2xl bg-card border border-border">
+          <div className="p-8 rounded-2xl bg-card border border-border opacity-0 transition-all duration-500 ease-out delay-150 revealed:opacity-100 revealed:translate-y-0 translate-y-4">
             <form className="space-y-6">
               <div className="grid md:grid-cols-2 gap-4">
                 <div className="space-y-2">
