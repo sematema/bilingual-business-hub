@@ -19,8 +19,8 @@ export const UseCaseCarousel = () => {
   };
 
   return (
-    <section className="py-8 md:py-12">
-      <div className="container mx-auto px-4 md:px-6">
+    <section className="py-8 md:py-12" ref={ref}>
+      <div className="container mx-auto px-4 md:px-6 scroll-reveal">
         <div className="space-y-8">
           <div className="flex items-center justify-between">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold">
@@ -54,7 +54,8 @@ export const UseCaseCarousel = () => {
             {t.items.map((item, index) => (
               <div
                 key={index}
-                className="glass-card p-6 min-w-[280px] snap-start space-y-3 hover:scale-105 transition-all duration-300 hover:shadow-xl group"
+                className="glass-card p-6 min-w-[280px] snap-start space-y-3 hover:scale-105 transition-all duration-300 hover:shadow-xl group animate-fade-in"
+                style={{ animationDelay: `${index * 100}ms` }}
               >
                 <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary to-primary-light flex items-center justify-center text-white font-bold text-xl">
                   {item.title.charAt(0)}

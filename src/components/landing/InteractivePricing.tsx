@@ -66,8 +66,8 @@ export const InteractivePricing = () => {
   const plans = ["starter", "growth", "premium"];
 
   return (
-    <section className="py-8 md:py-12 bg-secondary/30">
-      <div className="container mx-auto px-4 md:px-6">
+    <section className="py-8 md:py-12 bg-secondary/30" ref={ref}>
+      <div className="container mx-auto px-4 md:px-6 scroll-reveal">
         <div className="max-w-6xl mx-auto space-y-12">
           <div className="text-center space-y-4">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold">
@@ -88,9 +88,9 @@ export const InteractivePricing = () => {
                     {language === "en" ? "Feature" : "Functie"}
                   </th>
                   {plans.map((plan) => (
-                    <th
+                  <th
                       key={plan}
-                      className={`p-4 font-bold text-center border-b-2 border-border transition-all ${
+                      className={`p-4 font-bold text-center border-b-2 border-border transition-all focus:outline-none ${
                         hoveredPlan === plan ? "bg-primary/10 scale-105" : ""
                       }`}
                       onMouseEnter={() => setHoveredPlan(plan)}
@@ -123,7 +123,7 @@ export const InteractivePricing = () => {
                       return (
                         <td
                           key={`${plan}-${feature.key}`}
-                          className={`p-4 text-center transition-all ${
+                          className={`p-4 text-center transition-all focus:outline-none ${
                             hoveredPlan === plan ? "bg-primary/10 scale-105 font-bold" : ""
                           }`}
                           onMouseEnter={() => setHoveredPlan(plan)}
@@ -148,7 +148,7 @@ export const InteractivePricing = () => {
                   {plans.map((plan) => (
                     <td
                       key={`cta-${plan}`}
-                      className={`p-4 transition-all ${
+                      className={`p-4 transition-all focus:outline-none ${
                         hoveredPlan === plan ? "bg-primary/10 scale-105" : ""
                       }`}
                       onMouseEnter={() => setHoveredPlan(plan)}
@@ -165,6 +165,20 @@ export const InteractivePricing = () => {
                 </tr>
               </tfoot>
             </table>
+          </div>
+
+          <div className="max-w-2xl mx-auto p-6 rounded-xl bg-card border border-border mt-8">
+            <h3 className="text-xl font-semibold mb-4">
+              {language === "en" ? "Add-ons" : "Add-ons"}
+            </h3>
+            <ul className="grid md:grid-cols-2 gap-2 text-sm text-muted-foreground">
+              {t.pricing.addons.items.map((addon, index) => (
+                <li key={index} className="flex items-start gap-2">
+                  <Check className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                  <span>{addon}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
