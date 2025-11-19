@@ -3,22 +3,21 @@ import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { content } from "@/data/content";
 import { Sparkles, Calendar, Phone, MessageSquare, LayoutDashboard } from "lucide-react";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 export const Hero3D = () => {
   const { language } = useLanguage();
   const t = content[language];
-  const heroRef = useScrollReveal(0.1);
 
   return (
-    <section ref={heroRef} className="pt-24 pb-12 md:pt-40 md:pb-24 relative overflow-hidden opacity-0 transition-all duration-500 ease-out revealed:opacity-100 revealed:translate-y-0 translate-y-4">
-      {/* Gradient blobs */}
-      <div className="absolute top-20 left-10 w-72 h-72 bg-primary/20 rounded-full blur-3xl animate-float" />
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-primary-light/20 rounded-full blur-3xl animate-float" style={{ animationDelay: "2s" }} />
+    <section className="pt-24 pb-12 md:pt-40 md:pb-24 relative overflow-hidden">
+      {/* Subtle gradient orbs */}
+      <div className="absolute -top-40 -left-40 w-[600px] h-[600px] bg-blue-500/[0.08] rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute -top-40 -right-40 w-[800px] h-[800px] bg-white/[0.05] rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute -bottom-40 right-20 w-[700px] h-[700px] bg-primary/[0.06] rounded-full blur-[100px] pointer-events-none" />
       
       <div className="container mx-auto px-6 md:px-6 relative z-10">
         <div className="max-w-4xl mx-auto text-center space-y-6 md:space-y-8">
-          <div className="space-y-3 md:space-y-4 opacity-0 transition-all duration-500 ease-out delay-75 revealed:opacity-100 revealed:translate-y-0 translate-y-4">
+          <div className="space-y-3 md:space-y-4">
             <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-tight">
               {t.hero.headline}
             </h1>
@@ -27,7 +26,7 @@ export const Hero3D = () => {
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 md:gap-4 px-4 opacity-0 transition-all duration-500 ease-out delay-150 revealed:opacity-100 revealed:translate-y-0 translate-y-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 md:gap-4 px-4">
             <Button size="lg" className="w-full sm:w-auto text-base px-8 h-12 shadow-lg hover:shadow-xl hover:scale-105 transition-all">
               {t.hero.primaryBtn}
             </Button>
@@ -46,8 +45,7 @@ export const Hero3D = () => {
             ].map((item, index) => (
               <div 
                 key={index} 
-                className="glass-card flex flex-col items-center gap-2 p-3 md:p-4 hover:scale-105 transition-all duration-300 hover:shadow-lg group opacity-0 revealed:opacity-100 revealed:translate-y-0 translate-y-4 ease-out"
-                style={{ transitionDuration: '400ms', transitionDelay: `${225 + index * 75}ms` }}
+                className="glass-card flex flex-col items-center gap-2 p-3 md:p-4 hover:scale-105 transition-all duration-300 hover:shadow-lg group"
               >
                 <item.icon className="w-5 h-5 md:w-6 md:h-6 text-primary group-hover:scale-110 transition-transform" />
                 <span className="text-[10px] sm:text-xs text-center text-muted-foreground leading-tight">{item.text}</span>
