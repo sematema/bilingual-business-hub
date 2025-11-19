@@ -2,16 +2,18 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { content } from "@/data/content";
 import { MessageSquare, Calendar, Phone, Mic, LayoutDashboard, Zap, MapPin, Plug } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 export const Features = () => {
   const { language } = useLanguage();
   const t = content[language];
+  const ref = useScrollReveal();
 
   const icons = [MessageSquare, Calendar, Phone, Mic, LayoutDashboard, Zap, MapPin, Plug];
 
   return (
-    <section id="features" className="section-padding">
-      <div className="container mx-auto px-4 md:px-6">
+    <section id="features" className="py-8 md:py-12" ref={ref}>
+      <div className="container mx-auto px-4 md:px-6 scroll-reveal">
         <div className="max-w-6xl mx-auto space-y-12">
           <div className="text-center space-y-4">
             <h2 className="text-3xl md:text-5xl font-bold">{t.features.title}</h2>

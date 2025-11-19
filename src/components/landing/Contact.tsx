@@ -24,7 +24,7 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="section-padding">
+    <section id="contact" className="py-8 md:py-12">
       <div className="container mx-auto px-4 md:px-6">
         <div className="max-w-3xl mx-auto space-y-8">
           <div className="text-center space-y-4">

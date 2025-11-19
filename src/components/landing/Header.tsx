@@ -3,12 +3,15 @@ import { Moon, Sun } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { content } from "@/data/content";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 export const Header = () => {
   const { language, setLanguage } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const t = content[language];
+  const location = useLocation();
+
+  const isActive = (path: string) => location.pathname === path;
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 glass border-b border-border">
@@ -19,13 +22,28 @@ export const Header = () => {
               Placeholder
             </Link>
             <nav className="hidden md:flex items-center gap-6">
-              <Link to="/features" className="text-sm text-muted-foreground hover:text-foreground transition-colors hover:scale-105 transform">
+              <Link 
+                to="/features" 
+                className={`text-sm transition-colors hover:scale-105 transform ${
+                  isActive('/features') ? 'text-foreground font-bold' : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
                 {t.nav.features}
               </Link>
-              <Link to="/pricing" className="text-sm text-muted-foreground hover:text-foreground transition-colors hover:scale-105 transform">
+              <Link 
+                to="/pricing" 
+                className={`text-sm transition-colors hover:scale-105 transform ${
+                  isActive('/pricing') ? 'text-foreground font-bold' : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
                 {t.nav.pricing}
               </Link>
-              <Link to="/contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors hover:scale-105 transform">
+              <Link 
+                to="/contact" 
+                className={`text-sm transition-colors hover:scale-105 transform ${
+                  isActive('/contact') ? 'text-foreground font-bold' : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
                 {t.nav.contact}
               </Link>
             </nav>

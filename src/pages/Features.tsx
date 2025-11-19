@@ -1,6 +1,7 @@
 import { Header } from "@/components/landing/Header";
 import { Footer } from "@/components/landing/Footer";
 import { Features as FeaturesSection } from "@/components/landing/Features";
+import { UseCaseCarousel } from "@/components/landing/UseCaseCarousel";
 import { BreadcrumbNav } from "@/components/ui/breadcrumb-nav";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { content } from "@/data/content";
@@ -20,6 +21,7 @@ const Features = () => {
           ]} />
         </div>
         <FeaturesSection />
+        <UseCaseCarousel />
       </main>
       <Footer />
     </div>
