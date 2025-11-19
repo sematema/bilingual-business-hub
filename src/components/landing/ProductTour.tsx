@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "../ui/button";
+import { Skeleton } from "../ui/skeleton";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { content } from "@/data/content";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -17,13 +18,35 @@ export const ProductTour = () => {
   const { language } = useLanguage();
   const t = content[language].productTour;
   const [current, setCurrent] = useState(0);
+  const [loading, setLoading] = useState(true);
   const ref = useScrollReveal();
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 1200);
+    return () => clearTimeout(timer);
+  }, []);
 
   const next = () => setCurrent((prev) => (prev + 1) % mockScreenshots.length);
   const prev = () => setCurrent((p) => (p - 1 + mockScreenshots.length) % mockScreenshots.length);
 
+  if (loading) {
+    return (
+      <section className="py-8 md:py-12 bg-secondary/30" ref={ref}>
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="max-w-5xl mx-auto space-y-12">
+            <div className="text-center space-y-4">
+              <Skeleton className="h-12 w-64 mx-auto" />
+              <Skeleton className="h-6 w-96 mx-auto" />
+            </div>
+            <Skeleton className="aspect-video rounded-2xl" />
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
-    <section className="py-12 md:py-16 bg-secondary/30" ref={ref}>
+    <section className="py-8 md:py-12 bg-secondary/30" ref={ref}>
       <div className="container mx-auto px-4 md:px-6 scroll-reveal">
         <div className="max-w-5xl mx-auto space-y-12">
           <div className="text-center space-y-4">

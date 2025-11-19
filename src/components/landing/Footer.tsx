@@ -27,8 +27,9 @@ export const Footer = () => {
           </div>
 
           <div className="space-y-4">
-            <h4 className="font-semibold text-sm">{language === 'en' ? 'Legal' : 'Juridisch'}</h4>
+            <h4 className="font-semibold text-sm">{language === 'en' ? 'Company' : 'Bedrijf'}</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
+              <li><Link to="/contact" className="hover:text-foreground transition-colors hover:underline">{language === 'en' ? 'Contact' : 'Contact'}</Link></li>
               <li><Link to="/privacy" className="hover:text-foreground transition-colors hover:underline">{language === 'en' ? 'Privacy' : 'Privacy'}</Link></li>
               <li><Link to="/terms" className="hover:text-foreground transition-colors hover:underline">{language === 'en' ? 'Terms' : 'Voorwaarden'}</Link></li>
             </ul>
