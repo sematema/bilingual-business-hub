@@ -1,6 +1,7 @@
 import { Header } from "@/components/landing/Header";
 import { Footer } from "@/components/landing/Footer";
 import { Pricing } from "@/components/landing/Pricing";
+import { InteractivePricing } from "@/components/landing/InteractivePricing";
 import { BreadcrumbNav } from "@/components/ui/breadcrumb-nav";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { content } from "@/data/content";
@@ -20,6 +21,7 @@ const PricingPage = () => {
           ]} />
         </div>
         <Pricing />
+        <InteractivePricing />
       </main>
       <Footer />
     </div>
